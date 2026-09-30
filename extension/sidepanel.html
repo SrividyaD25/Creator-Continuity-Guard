@@ -2,52 +2,249 @@
 <html>
 <head>
   <meta charset="UTF-8" />
-  <title>Creator Continuity Panel</title>
+  <title>Creator Continuity Guard</title>
+
   <style>
-    body {
+    :root {
+      color: #172033;
       font-family: Arial, sans-serif;
+      background: #f4f7fb;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
       padding: 12px;
     }
+
     h1 {
-      font-size: 18px;
-      margin-bottom: 12px;
+      font-size: 19px;
+      margin: 0 0 6px;
     }
-    .event {
-      border: 1px solid #ddd;
+
+    h2 {
+      font-size: 15px;
+      margin: 0 0 10px;
+    }
+
+    h3 {
+      font-size: 15px;
+      margin: 0 0 8px;
+    }
+
+    h4 {
+      font-size: 13px;
+      margin: 16px 0 6px;
+    }
+
+    p {
+      font-size: 13px;
+      line-height: 1.45;
+      margin: 6px 0;
+    }
+
+    ul {
+      margin: 6px 0;
+      padding-left: 20px;
+    }
+
+    li {
+      font-size: 13px;
+      line-height: 1.45;
+      margin-bottom: 5px;
+    }
+
+    .subtitle {
+      color: #5c687c;
+      font-size: 12px;
+      line-height: 1.45;
+      margin: 0 0 14px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #d6deeb;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(30, 48, 82, 0.06);
+      margin-bottom: 12px;
+      padding: 12px;
+    }
+
+    .risk-status {
+      border-left: 5px solid #6d7b91;
+    }
+
+    .risk-low {
+      border-left-color: #22863a;
+    }
+
+    .risk-medium {
+      border-left-color: #b7791f;
+    }
+
+    .risk-high {
+      border-left-color: #c53030;
+    }
+
+    .badge {
+      border-radius: 999px;
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 9px;
+      text-transform: uppercase;
+    }
+
+    .badge-low {
+      background: #dff5e5;
+      color: #176b2d;
+    }
+
+    .badge-medium {
+      background: #fff0cc;
+      color: #8a5600;
+    }
+
+    .badge-high {
+      background: #ffe1e1;
+      color: #a61b1b;
+    }
+
+    #recent-incidents-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .incident-item {
+      background: #f8faff;
+      border: 1px solid #dbe3f0;
       border-radius: 8px;
-      padding: 8px;
+      cursor: pointer;
       margin-bottom: 8px;
+      padding: 10px;
+    }
+
+    .incident-item:hover {
+      background: #edf3ff;
+      border-color: #97b8f5;
+    }
+
+    .incident-item.selected {
+      background: #e8f0ff;
+      border-color: #3169e8;
+    }
+
+    .incident-id {
+      color: #4d5a70;
+      font-size: 11px;
+      margin-top: 4px;
+      overflow-wrap: anywhere;
+    }
+
+    .incident-meta {
+      color: #4d5a70;
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .explanation {
+      background: #f1f5ff;
+      border-left: 4px solid #3169e8;
+      border-radius: 6px;
+      font-size: 13px;
+      line-height: 1.55;
+      margin-top: 8px;
+      padding: 10px;
+      white-space: pre-wrap;
+    }
+
+    .limitation {
+      background: #fff8df;
+      border: 1px solid #efd67f;
+      border-radius: 7px;
+      color: #614b00;
+      font-size: 12px;
+      line-height: 1.45;
+      margin-top: 14px;
+      padding: 9px;
+    }
+
+    .empty-state {
+      color: #5c687c;
+      font-size: 13px;
+      margin: 0;
+    }
+
+    .error {
+      color: #a61b1b;
       font-size: 13px;
     }
-    .type {
-      font-weight: bold;
-    }
-    .low {
-      color: green;
+
+    .loading {
+      color: #5c687c;
+      font-size: 13px;
     }
 
-    .medium {
-      color: orange;
+    .refresh-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 10px;
     }
 
-    .high {
-      color: red;
-      font-weight: bold;
+    button {
+      background: #3169e8;
+      border: 0;
+      border-radius: 6px;
+      color: white;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 10px;
+    }
+
+    button:hover {
+      background: #2455c4;
     }
   </style>
 </head>
+
 <body>
   <h1>Creator Continuity Guard</h1>
-  <!-- <div id="events"></div> -->
-   <section>
-      <h2>Recent incidents</h2>
-      <ul id="recent-incidents-list"></ul>
-    </section>
 
-    <section>
-      <h2>Incident summary</h2>
-      <div id="incident-summary">No incident selected.</div>
-    </section>
+  <p class="subtitle">
+    Privacy-conscious browser-risk guidance for creator workflows.
+  </p>
+
+  <section id="risk-status-card" class="card risk-status">
+    <h2>Current risk status</h2>
+    <p id="risk-status-text" class="empty-state">
+      Loading recent incidents...
+    </p>
+  </section>
+
+  <section class="card">
+    <div class="refresh-row">
+      <button id="refresh-button" type="button">Refresh</button>
+    </div>
+
+    <h2>Recent incidents</h2>
+
+    <ul id="recent-incidents-list">
+      <li class="loading">Loading incidents...</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Incident details</h2>
+
+    <div id="incident-summary">
+      <p class="empty-state">
+        Select an incident to view its signals, timeline, and safety guidance.
+      </p>
+    </div>
+  </section>
+
   <script src="sidepanel.js"></script>
 </body>
 </html>

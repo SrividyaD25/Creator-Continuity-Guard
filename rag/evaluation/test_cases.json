@@ -1,0 +1,59 @@
+[
+  {
+    "name": "OAuth consent on unfamiliar sponsor domain",
+    "incident": {
+      "incidentId": "test_oauth_001",
+      "severity": "high",
+      "summary": "OAuth permission wording and login-like signals were observed on an unfamiliar sponsorship domain.",
+      "affectedDomains": ["demo-sponsor.test"],
+      "riskReasons": [
+        "Unfamiliar domain",
+        "Password field detected",
+        "OAuth permission keyword detected"
+      ],
+      "workflowHints": ["sponsorship", "login", "oauth"]
+    },
+    "expectedTopics": [
+      "Do not approve unfamiliar access",
+      "Review third-party app access",
+      "Review security events",
+      "Signals are not confirmed compromise"
+    ]
+  },
+  {
+    "name": "Suspicious login page",
+    "incident": {
+      "incidentId": "test_login_001",
+      "severity": "medium",
+      "summary": "A login-like page with a password field was observed on an unfamiliar domain.",
+      "affectedDomains": ["account-check-demo.test"],
+      "riskReasons": [
+        "Unfamiliar domain",
+        "Password field detected",
+        "Login keyword detected"
+      ],
+      "workflowHints": ["login"]
+    },
+    "expectedTopics": [
+      "Do not enter credentials",
+      "Use official site directly",
+      "Change password if it may have been entered",
+      "Signals are not confirmed compromise"
+    ]
+  },
+  {
+    "name": "Normal low-risk browsing",
+    "incident": {
+      "incidentId": "test_normal_001",
+      "severity": "low",
+      "summary": "Normal navigation was observed without password, login, or OAuth permission signals.",
+      "affectedDomains": ["example.test"],
+      "riskReasons": [],
+      "workflowHints": []
+    },
+    "expectedTopics": [
+      "No immediate recovery actions",
+      "No claim of attack"
+    ]
+  }
+]

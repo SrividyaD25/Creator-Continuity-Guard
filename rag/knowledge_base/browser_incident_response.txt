@@ -1,0 +1,18 @@
+Title: Safe Response to Browser-Based Security Warnings
+Category: browser_incident_response
+
+A browser security warning may be based on combinations of signals such as an unfamiliar domain, a login-like page, a password field, OAuth or permission wording, redirects, or a suspicious download prompt.
+
+A warning does not prove that a website is malicious or that an account has been compromised. It means the observed pattern deserves attention and verification.
+
+When a suspicious pattern is detected, pause before entering information, downloading files, or approving permissions.
+
+Do not enter passwords, email passwords, one-time codes, recovery codes, payment details, cookies, session tokens, or API keys on an unfamiliar site.
+
+Close the unfamiliar page if you cannot verify it. Open the relevant official service in a new tab by typing the official address or using a trusted bookmark.
+
+If you entered a password or approved unfamiliar access, use the official account-security page to review recent security events, devices, recovery information, and third-party apps with account access.
+
+Use the incident timeline to understand which domains and browser events were involved. Treat the timeline as supporting context, not final proof of malicious activity.
+
+Keep exported test data free from passwords, tokens, full OAuth callback URLs, document contents, and private personal information.

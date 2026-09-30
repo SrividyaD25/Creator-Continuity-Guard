@@ -1,188 +1,246 @@
 const BACKEND_URL = "http://localhost:3000";
 
-const EVENTS_KEY = "ccg_events";
-const eventsContainer = document.getElementById("events");
 const recentListEl = document.getElementById("recent-incidents-list");
 const summaryEl = document.getElementById("incident-summary");
+const riskStatusCardEl = document.getElementById("risk-status-card");
+const riskStatusTextEl = document.getElementById("risk-status-text");
+const refreshButtonEl = document.getElementById("refresh-button");
 
-async function loadRecentIncidents() {
-  try {
-    const res = await fetch(`${BACKEND_URL}/api/incidents/recent?limit=5`);
-    if (!res.ok) throw new Error("Failed to load recent incidents");
-    const incidents = await res.json();
+let selectedIncidentId = null;
 
-    recentListEl.innerHTML = "";
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
 
-    if (incidents.length === 0) {
-      recentListEl.innerHTML = "<li>No incidents yet.</li>";
-      return;
+function getRiskClass(riskLevel) {
+  const level = String(riskLevel || "low").toLowerCase();
+
+  if (level === "high") return "high";
+  if (level === "medium") return "medium";
+
+  return "low";
+}
+
+function setRiskStatus(incident) {
+  const riskClass = getRiskClass(incident.riskLevel);
+
+  riskStatusCardEl.className = `card risk-status risk-${riskClass}`;
+
+  riskStatusTextEl.innerHTML = `
+    <span class="badge badge-${riskClass}">
+      ${escapeHtml(incident.riskLevel)}
+    </span>
+    <p>
+      Latest incident score: <strong>${escapeHtml(incident.riskScore)}</strong>
+    </p>
+  `;
+}
+
+function setNoIncidentRiskStatus() {
+  riskStatusCardEl.className = "card risk-status";
+  riskStatusTextEl.textContent =
+    "No incidents have been recorded in the backend yet.";
+}
+
+function renderIncidentList(incidents) {
+  recentListEl.innerHTML = "";
+
+  if (!incidents.length) {
+    recentListEl.innerHTML = `
+      <li class="empty-state">No incidents yet.</li>
+    `;
+
+    setNoIncidentRiskStatus();
+    return;
+  }
+
+  setRiskStatus(incidents[0]);
+
+  for (const incident of incidents) {
+    const riskClass = getRiskClass(incident.riskLevel);
+
+    const li = document.createElement("li");
+    li.className = "incident-item";
+
+    if (incident.incidentId === selectedIncidentId) {
+      li.classList.add("selected");
     }
 
-    for (const inc of incidents) {
-      const li = document.createElement("li");
-      li.textContent = `${inc.incidentId} — ${inc.riskLevel} (${inc.riskScore}) — ${inc.eventCount} events`;
-      li.style.cursor = "pointer";
-      li.addEventListener("click", () => loadIncidentSummary(inc.incidentId));
-      recentListEl.appendChild(li);
-    }
-  } catch (err) {
-    recentListEl.innerHTML = `<li>Error loading incidents: ${err.message}</li>`;
+    li.innerHTML = `
+      <span class="badge badge-${riskClass}">
+        ${escapeHtml(incident.riskLevel)}
+      </span>
+
+      <div class="incident-meta">
+        Score: ${escapeHtml(incident.riskScore)} ·
+        Events: ${escapeHtml(incident.eventCount)} ·
+        Domains: ${escapeHtml(incident.domainCount)}
+      </div>
+
+      <div class="incident-id">
+        ${escapeHtml(incident.incidentId)}
+      </div>
+    `;
+
+    li.addEventListener("click", () => {
+      selectedIncidentId = incident.incidentId;
+
+      renderIncidentList(incidents);
+      loadIncidentDetails(incident.incidentId);
+    });
+
+    recentListEl.appendChild(li);
   }
 }
 
-async function loadIncidentSummary(incidentId) {
-  summaryEl.textContent = "Loading...";
+async function loadRecentIncidents() {
+  try {
+    const response = await fetch(
+      `${BACKEND_URL}/api/incidents/recent?limit=5`
+    );
+
+    if (!response.ok) {
+      throw new Error(`Backend returned ${response.status}`);
+    }
+
+    const incidents = await response.json();
+
+    renderIncidentList(incidents);
+  } catch (error) {
+    recentListEl.innerHTML = `
+      <li class="error">
+        Could not load incidents: ${escapeHtml(error.message)}
+      </li>
+    `;
+
+    riskStatusCardEl.className = "card risk-status";
+    riskStatusTextEl.innerHTML = `
+      <span class="error">
+        Backend connection unavailable.
+      </span>
+    `;
+  }
+}
+
+async function loadIncidentDetails(incidentId) {
+  summaryEl.innerHTML = `
+    <p class="loading">
+      Loading incident summary and security guidance...
+    </p>
+  `;
 
   try {
-    const res = await fetch(
-      `${BACKEND_URL}/api/incidents/${incidentId}/summary`
-    );
-    if (!res.ok) throw new Error("Failed to load incident summary");
-    const data = await res.json();
+    const [summaryResponse, explanationResponse] = await Promise.all([
+      fetch(`${BACKEND_URL}/api/incidents/${incidentId}/summary`),
+      fetch(`${BACKEND_URL}/api/incidents/${incidentId}/explanation`)
+    ]);
 
-    const signalsHtml = data.observedSignals
-      .map((s) => `<li>${s}</li>`)
-      .join("");
+    if (!summaryResponse.ok) {
+      throw new Error(
+        `Could not load incident summary: ${summaryResponse.status}`
+      );
+    }
 
-    const timelineHtml = data.timeline
-      .map((t) => `<li>${t.at} — ${t.label}</li>`)
-      .join("");
+    if (!explanationResponse.ok) {
+      throw new Error(
+        `Could not load RAG explanation: ${explanationResponse.status}`
+      );
+    }
 
-    const limitationsHtml = data.limitations
-      .map((l) => `<li>${l}</li>`)
-      .join("");
+    const summary = await summaryResponse.json();
+    const explanationData = await explanationResponse.json();
+
+    const riskClass = getRiskClass(summary.riskLevel);
+
+    const signalsHtml = (summary.observedSignals || []).length
+      ? summary.observedSignals
+          .map((signal) => `<li>${escapeHtml(signal)}</li>`)
+          .join("")
+      : "<li>No specific risk signals were recorded.</li>";
+
+    const timelineHtml = (summary.timeline || []).length
+      ? summary.timeline
+          .map(
+            (item) =>
+              `<li>${escapeHtml(item.at)} — ${escapeHtml(item.label)}</li>`
+          )
+          .join("")
+      : "<li>No timeline events were available.</li>";
+
+    const limitationsHtml = (summary.limitations || []).length
+      ? summary.limitations
+          .map((limitation) => `<li>${escapeHtml(limitation)}</li>`)
+          .join("")
+      : "<li>This is a risk indicator, not proof of compromise.</li>";
 
     summaryEl.innerHTML = `
-      <h3>${data.title}</h3>
-      <p><strong>Incident:</strong> ${data.incidentId}</p>
-      <p><strong>Status:</strong> ${data.status}</p>
-      <p><strong>Risk level:</strong> ${data.riskLevel}</p>
-      <p><strong>Risk score:</strong> ${data.riskScore}</p>
+      <h3>${escapeHtml(summary.title || "Incident summary")}</h3>
+
+      <p>
+        <span class="badge badge-${riskClass}">
+          ${escapeHtml(summary.riskLevel)}
+        </span>
+      </p>
+
+      <p>
+        <strong>Risk score:</strong>
+        ${escapeHtml(summary.riskScore)}
+      </p>
+
+      <p>
+        <strong>Incident ID:</strong><br />
+        ${escapeHtml(summary.incidentId)}
+      </p>
 
       <h4>Observed signals</h4>
       <ul>${signalsHtml}</ul>
 
-      <h4>Recent timeline (up to 5 events)</h4>
+      <h4>Incident timeline</h4>
       <ul>${timelineHtml}</ul>
 
-      <h4>Limitations</h4>
-      <ul>${limitationsHtml}</ul>
+      <h4>Possible risk and recommended actions</h4>
+      <div class="explanation">
+        ${escapeHtml(
+          explanationData.explanation ||
+          "No explanation was returned by the RAG service."
+        )}
+      </div>
+
+      <div class="limitation">
+        <strong>Important:</strong>
+        This is a risk indicator, not confirmation of compromise.
+      </div>
+
+      
     `;
-  } catch (err) {
-    summaryEl.textContent = `Error loading summary: ${err.message}`;
-  }
-}
-
-// Initial load
-loadRecentIncidents();
-
-// Auto-refresh every 5 seconds
-setInterval(() => {
-  loadRecentIncidents();
-}, 5000);
-
-/*
-async function loadEvents() {
-  const data = await chrome.storage.local.get(EVENTS_KEY);
-  const events = data[EVENTS_KEY] || [];
-  renderEvents(events);
-}
-
-function displayList(value) {
-  if (!Array.isArray(value) || value.length === 0) {
-    return "None";
-  }
-
-  return value.join(", ");
-}
-
-function formatEventTime(event) {
-  const rawTime = event.observedAt ?? event.timestamp;
-
-  if (rawTime === undefined || rawTime === null || rawTime === "") {
-    return "Unknown time";
-  }
-
-  const date = new Date(rawTime);
-
-  if (Number.isNaN(date.getTime())) {
-    return "Unknown time";
-  }
-
-  return date.toLocaleString();
-}
-
-function renderEvents(events) {
-  eventsContainer.innerHTML = "";
-
-  const latestEvents = events.slice(-20).reverse();
-
-  if (latestEvents.length === 0) {
-    eventsContainer.innerHTML = "<p>No events collected yet.</p>";
-    return;
-  }
-
-  latestEvents.forEach((event) => {
-    const div = document.createElement("div");
-    div.className = "event";
-
-    div.innerHTML = `
-      <div class="type ${event.riskLevel || ""}">${event.type}</div>
-      <div><strong>Event ID:</strong> ${event.eventId || "Not available"}</div>
-      <div><strong>Session ID:</strong> ${event.sessionId || "Not available"}</div>
-      <div><strong>URL:</strong> ${event.url || "Not available"}</div>
-      <div><strong>Time:</strong> ${formatEventTime(event)}</div>
-      <div><strong>Password field:</strong> ${event.hasPasswordField ?? "Not available"}</div>
-      <div><strong>Email field:</strong> ${event.hasEmailField ?? "Not available"}</div>
-      <div><strong>Login Keyword:</strong> ${event.hasLoginKeyword ?? "Not available"}</div>
-      <div><strong>OAuth Keyword:</strong> ${event.hasOAuthKeyword ?? "Not available"}</div>
-      <div><strong>Risk flags:</strong> ${displayList(event.riskFlags)}</div>
-      <div><strong>Previous Domain:</strong> ${event.previousDomain ?? "Not available"}</div>
-      <div><strong>Current Domain:</strong> ${event.currentDomain ?? "Not available"}</div>
-      <div><strong>Domain Changed:</strong> ${event.domainChanged ?? "Not available"}</div>
-
-      <div><strong>is Redirect:</strong> ${event.isRedirect ?? "Not available"}</div>
-      <div><strong>Redirect Types:</strong> ${displayList(event.redirectTypes)}</div>
-      <div><strong>Redirect Chain Id:</strong> ${event.redirectChainId ?? "Not available"}</div>
-      <div><strong>Redirect Hop Count:</strong> ${event.redirectHopCount ?? "Not available"}</div>
-      <div><strong>Redirect Domains:</strong> ${displayList(event.redirectDomains)}</div>
-      <div><strong>Redirect URLS:</strong> ${displayList(event.redirectUrls)}</div>
-
-
-      <div><strong>Frame ID:</strong> ${event.frameId ?? "Not available"}</div>
-      <div><strong>Transition Type:</strong> ${event.transitionType ?? "Not available"}</div>
-      <div><strong>Transition Qualifiers:</strong> ${event.transitionQualifiers ?? "Not available"}</div>
-      <div><strong>Source:</strong> ${event.source || "Not available"}</div>
-      <div><strong>Error:</strong> ${event.error || "None"}</div>
-      <div><strong>Risk:</strong> ${event.riskLevel || "not assessed"}</div>
-      <div><strong>Score:</strong> ${event.riskScore ?? "not assessed"}</div>
-      <div><strong>Reasons:</strong>${displayList(event.riskReasons)}</div>
-
-      <div><strong>Download ID:</strong> ${event.downloadId ?? "Not available"}</div>
-      <div><strong>Filename:</strong> ${event.filename || "Not available"}</div>
-      <div><strong>MIME type:</strong> ${event.mime || "Not available"}</div>
-      <div><strong>File size:</strong> ${event.fileSize ?? "Not available"}</div>
-      <div><strong>Download danger:</strong> ${event.danger || "Not available"}</div>
-      <div><strong>Download State:</strong> ${event.downloadState || "Not available"}</div>
-
-      <div><strong>Recovery keyword:</strong>${event.hasRecoveryKeyword ?? "Not available"}</div>
-      <div><strong>Security alert keyword:</strong>${event.hasSecurityAlertKeyword ?? "Not available"}</div>
-      <div><strong>Verification keyword:</strong>${event.hasVerifyAccountKeyword ?? "Not available"}</div>
-      <div><strong>Possible recovery page:</strong>${event.isPossibleRecoveryPage ?? "Not available"}</div>
-      <div><strong>Workflow:</strong>${event.workflowCategory || "Not available"}</div>
-      <div><strong>Platform:</strong>${event.platformCategory || "Not available"}</div>
-
+  } catch (error) {
+    summaryEl.innerHTML = `
+      <p class="error">
+        Could not load incident details: ${escapeHtml(error.message)}
+      </p>
+      <p class="empty-state">
+        Ensure that the backend is running on port 3000 and the RAG API is
+        running on port 5001.
+      </p>
     `;
-
-    eventsContainer.appendChild(div);
-  });
+  }
 }
 
-chrome.runtime.onMessage.addListener((message) => {
-  if (message.type === "NEW_EVENT") {
-    loadEvents();
+refreshButtonEl.addEventListener("click", async () => {
+  await loadRecentIncidents();
+
+  if (selectedIncidentId) {
+    await loadIncidentDetails(selectedIncidentId);
   }
 });
 
-loadEvents();
-*/
+loadRecentIncidents();
+
+setInterval(() => {
+  loadRecentIncidents();
+}, 5000);

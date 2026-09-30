@@ -9,7 +9,8 @@ client = chromadb.PersistentClient(path="chroma_db")
 collection = client.get_collection("security_knowledge")
 
 # User's question
-query = "How can I secure my Google account if I suspect it has been hacked?"
+# query = "How can I secure my Google account if I suspect it has been hacked?"
+query = "What should a creator do after approving access for an unfamiliar OAuth app?"
 
 # Convert the question into a vector
 query_embedding = model.encode(query).tolist()

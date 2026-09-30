@@ -1,0 +1,19 @@
+{
+  "incident": {
+    "incidentId": "incident_demo_001",
+    "severity": "high",
+    "summary": "OAuth-related wording and login-like signals were observed on an unfamiliar domain.",
+    "affectedDomains": ["demo-sponsor.test"],
+    "riskReasons": [
+      "Unfamiliar domain",
+      "Login keyword detected",
+      "Password field detected",
+      "OAuth permission keyword detected"
+    ],
+    "workflowHints": [
+      "sponsorship",
+      "login",
+      "oauth"
+    ]
+  }
+}

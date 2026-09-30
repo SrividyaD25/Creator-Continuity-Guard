@@ -1,0 +1,18 @@
+Title: Fake Sponsorship and Collaboration Page Safety
+Category: sponsorship_scam
+
+Independent content creators may receive messages about sponsorships, collaboration opportunities, brand partnerships, media kits, payment forms, analytics tools, or campaign dashboards.
+
+A real-looking message or website does not automatically prove that a sponsorship offer is genuine. Be cautious when an offer creates urgency, requests immediate login, asks for account access, requests payment information, or requires you to download an unknown file.
+
+Verify the company independently before signing in or approving account access. Do not rely only on the link in a message. Open a new tab and visit the company’s official website using an address you type yourself or a trusted bookmark.
+
+Check whether the sender, company name, website domain, and contact method match official information published by the company. A look-alike website may use a name that resembles a legitimate brand while using a different domain.
+
+Do not enter creator-account passwords, email passwords, one-time verification codes, recovery codes, or payment details into an unfamiliar sponsorship portal.
+
+Do not approve third-party account access unless you recognize the app or service and understand why it needs each permission.
+
+If an unfamiliar sponsorship page asked for login details or account permissions, stop using that page. Review recent security events, devices, recovery information, and third-party app access from the official account-security settings.
+
+The presence of sponsorship language alone is not evidence of fraud. It is a contextual signal that should be combined with domain, login, permission, redirect, and user-verification signals.

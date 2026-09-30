@@ -1,0 +1,20 @@
+Title: Immediate Account-Security and Recovery Actions
+Category: account_recovery
+
+If you think someone else may be using an account, take steps to secure the account through the official account-security page.
+
+Review recent security events. Look for activity that you do not recognize. If the service identifies activity that did not come from you, follow the official instructions shown by that service.
+
+Review the devices that recently accessed the account. Check the details of devices you do not recognize and remove or secure access using the official account settings when available.
+
+If you believe someone else knows your password, change the password immediately using the official account page. Use a strong password that is not used for other accounts.
+
+Review account recovery information, including recovery email addresses and recovery phone numbers. Confirm that the information is current and has not been changed without your permission.
+
+Review applications and services that have access to the account. Remove access for applications or services that you do not recognize or no longer use.
+
+Enable or verify 2-Step Verification and other available security features. Additional verification helps protect the account if a password is exposed.
+
+Do not provide passwords, one-time codes, recovery codes, cookies, session tokens, or API keys to anyone claiming to help with account recovery.
+
+These actions are precautionary unless unauthorized activity has been confirmed through official account-security information.

@@ -6,6 +6,9 @@ const {
   getIncidentSubgraph,
   findSuspiciousChains,
 } = require("./graph/graphbuilder");
+const {
+  explainIncidentWithRag,
+} = require("./services/rag_client");
 
 // Optional: sample incidents fallback
 const fs = require("fs");
@@ -46,31 +49,6 @@ function isHighIntentWorkflow(workflowCategory) {
   return highIntent.includes(workflowCategory);
 }
 
-// const incidents = [];
-
-// const incidentRows = db
-//   .prepare("SELECT * FROM incidents ORDER BY startTime")
-//   .all();
-
-// for (const row of incidentRows) {
-//   const eventRows = db
-//     .prepare("SELECT eventId FROM incident_events WHERE incidentId = ?")
-//     .all(row.incidentId);
-
-//   incidents.push({
-//     incidentId: row.incidentId,
-//     sessionId: row.sessionId,
-//     eventIds: eventRows.map((e) => e.eventId),
-//     startTime: row.startTime,
-//     endTime: row.endTime,
-//     domains: JSON.parse(row.domains),
-//     workflowCategories: JSON.parse(row.workflowCategories),
-//     riskFlags: JSON.parse(row.riskFlags),
-//     riskScore: row.riskScore,
-//     riskLevel: row.riskLevel,
-//     status: row.status,
-//   });
-// }
 const incidents = [];
 
 const incidentRows = db
@@ -98,88 +76,6 @@ for (const row of incidentRows) {
   });
 }
 
-// Helper: find or create incident for an event
-// function findOrCreateIncident(event) {
-//   const fiveMinutesMs = 5 * 60 * 1000;
-
-//   // Try to find an open incident for this session
-//   const incident = incidents.find((inc) => {
-//     if (inc.sessionId !== event.sessionId) return false;
-//     if (inc.status !== "open") return false;
-
-//     const lastEventId = inc.eventIds[inc.eventIds.length - 1];
-//     const lastEvent = events.find((e) => e.eventId === lastEventId);
-//     if (!lastEvent) return false;
-
-//     const lastTime = new Date(lastEvent.observedAt).getTime();
-//     const eventTime = new Date(event.observedAt).getTime();
-
-//     return eventTime - lastTime <= fiveMinutesMs;
-//   });
-
-//   if (incident) {
-//     return incident;
-//   }
-
-//   // Create new incident
-//   // const newIncident = {
-//   //   incidentId: `incident-${incidents.length + 1}`,
-//   //   sessionId: event.sessionId,
-//   //   eventIds: [],
-//   //   startTime: event.observedAt,
-//   //   endTime: event.observedAt,
-//   //   domains: [],
-//   //   workflowCategories: [],
-//   //   riskFlags: [],
-//   //   riskScore: 0,
-//   //   riskLevel: "low",
-//   //   status: "open",
-//   // };
-
-//   // Create new incident
-// const newIncident = {
-//   incidentId: `incident-${Date.now()}`,
-//   sessionId: event.sessionId,
-//   eventIds: [],
-//   startTime: event.observedAt,
-//   endTime: event.observedAt,
-//   domains: [],
-//   workflowCategories: [],
-//   riskFlags: [],
-//   riskScore: 0,
-//   riskLevel: "low",
-//   status: "open",
-// };
-
-// // Insert into SQLite
-// const incStmt = db.prepare(`
-//   INSERT INTO incidents (
-//     incidentId, sessionId, startTime, endTime,
-//     domains, workflowCategories, riskFlags,
-//     riskScore, riskLevel, status
-//   ) VALUES (
-//     @incidentId, @sessionId, @startTime, @endTime,
-//     @domains, @workflowCategories, @riskFlags,
-//     @riskScore, @riskLevel, @status
-//   )
-// `);
-
-// incStmt.run({
-//   incidentId: newIncident.incidentId,
-//   sessionId: newIncident.sessionId,
-//   startTime: newIncident.startTime,
-//   endTime: newIncident.endTime,
-//   domains: JSON.stringify(newIncident.domains),
-//   workflowCategories: JSON.stringify(newIncident.workflowCategories),
-//   riskFlags: JSON.stringify(newIncident.riskFlags),
-//   riskScore: newIncident.riskScore,
-//   riskLevel: newIncident.riskLevel,
-//   status: newIncident.status,
-// });
-
-//   incidents.push(newIncident);
-//   return newIncident;
-// }
 function findOrCreateIncident(event) {
   const fiveMinutesMs = 5 * 60 * 1000;
 
@@ -268,115 +164,6 @@ function findOrCreateIncident(event) {
   return newIncident;
 }
 
-// Helper: update incident with new event
-// function updateIncident(incident, event) {
-//   if (!incident.eventIds.includes(event.eventId)) {
-//     incident.eventIds.push(event.eventId);
-//   }
-
-//   incident.endTime = event.observedAt;
-
-//   if (event.domain && !incident.domains.includes(event.domain)) {
-//     incident.domains.push(event.domain);
-//   }
-
-//   if (
-//     event.workflowCategory &&
-//     !incident.workflowCategories.includes(event.workflowCategory)
-//   ) {
-//     incident.workflowCategories.push(event.workflowCategory);
-//   }
-
-//   if (event.riskFlags) {
-//     for (const flag of event.riskFlags) {
-//       if (!incident.riskFlags.includes(flag)) {
-//         incident.riskFlags.push(flag);
-//       }
-//     }
-//   }
-
-//   // Very simple risk score for MVP
-//   let score = 0;
-//   if (incident.domains.some((d) => d.includes("unknown"))) score += 20;
-//   if (incident.riskFlags.includes("password_field")) score += 20;
-//   if (incident.riskFlags.includes("login_keyword")) score += 10;
-//   if (incident.riskFlags.includes("security_alert_keyword")) score += 20;
-
-//   incident.riskScore = score;
-//   incident.riskLevel = score >= 50 ? "high" : score >= 20 ? "medium" : "low";
-// }
-
-// function updateIncident(incident, event) {
-//   // Link event to incident in SQLite (ignore if already linked)
-//   const linkStmt = db.prepare(`
-//     INSERT OR IGNORE INTO incident_events (incidentId, eventId)
-//     VALUES (@incidentId, @eventId)
-//   `);
-
-//   linkStmt.run({
-//     incidentId: incident.incidentId,
-//     eventId: event.eventId,
-//   });
-
-//   // Update in-memory incident
-//   if (!incident.eventIds.includes(event.eventId)) {
-//     incident.eventIds.push(event.eventId);
-//   }
-
-//   incident.endTime = event.observedAt;
-
-//   if (event.domain && !incident.domains.includes(event.domain)) {
-//     incident.domains.push(event.domain);
-//   }
-
-//   if (
-//     event.workflowCategory &&
-//     !incident.workflowCategories.includes(event.workflowCategory)
-//   ) {
-//     incident.workflowCategories.push(event.workflowCategory);
-//   }
-
-//   if (event.riskFlags) {
-//     for (const flag of event.riskFlags) {
-//       if (!incident.riskFlags.includes(flag)) {
-//         incident.riskFlags.push(flag);
-//       }
-//     }
-//   }
-
-//   // Very simple risk score for MVP
-//   let score = 0;
-//   if (incident.domains.some((d) => d.includes("unknown"))) score += 20;
-//   if (incident.riskFlags.includes("password_field")) score += 20;
-//   if (incident.riskFlags.includes("login_keyword")) score += 10;
-//   if (incident.riskFlags.includes("security_alert_keyword")) score += 20;
-
-//   incident.riskScore = score;
-//   incident.riskLevel = score >= 50 ? "high" : score >= 20 ? "medium" : "low";
-
-//   // Update incident summary in SQLite
-//   const updateIncStmt = db.prepare(`
-//     UPDATE incidents
-//     SET
-//       endTime = @endTime,
-//       domains = @domains,
-//       workflowCategories = @workflowCategories,
-//       riskFlags = @riskFlags,
-//       riskScore = @riskScore,
-//       riskLevel = @riskLevel
-//     WHERE incidentId = @incidentId
-//   `);
-
-//   updateIncStmt.run({
-//     incidentId: incident.incidentId,
-//     endTime: incident.endTime,
-//     domains: JSON.stringify(incident.domains),
-//     workflowCategories: JSON.stringify(incident.workflowCategories),
-//     riskFlags: JSON.stringify(incident.riskFlags),
-//     riskScore: incident.riskScore,
-//     riskLevel: incident.riskLevel,
-//   });
-// }
 function updateIncident(incident, event) {
   // Link event to incident in SQLite
   const linkStmt = db.prepare(`
@@ -417,10 +204,51 @@ function updateIncident(incident, event) {
 
   // Very simple risk score for MVP
   let score = 0;
-  if (incident.domains.some((d) => d.includes("unknown"))) score += 20;
-  if (incident.riskFlags.includes("password_field")) score += 20;
-  if (incident.riskFlags.includes("login_keyword")) score += 10;
-  if (incident.riskFlags.includes("security_alert_keyword")) score += 20;
+
+const trustedCreatorDomains = [
+  "google.com",
+  "youtube.com",
+  "instagram.com",
+  "tiktok.com",
+  "github.com",
+  "canva.com"
+];
+
+const hasUnfamiliarDomain = incident.domains.some((domain) => {
+  if (!domain) return false;
+
+  return !trustedCreatorDomains.some(
+    (trustedDomain) =>
+      domain === trustedDomain ||
+      domain.endsWith(`.${trustedDomain}`)
+  );
+});
+
+if (hasUnfamiliarDomain) score += 20;
+
+if (incident.riskFlags.includes("password_field")) {
+  score += 20;
+}
+
+if (incident.riskFlags.includes("email_field")) {
+  score += 5;
+}
+
+if (incident.riskFlags.includes("login_keyword")) {
+  score += 10;
+}
+
+if (incident.riskFlags.includes("oauth_keyword")) {
+  score += 20;
+}
+
+if (incident.riskFlags.includes("security_alert_keyword")) {
+  score += 20;
+}
+
+if (incident.riskFlags.includes("recovery_keyword")) {
+  score += 10;
+}
 
   incident.riskScore = score;
   incident.riskLevel = score >= 50 ? "high" : score >= 20 ? "medium" : "low";
@@ -457,55 +285,6 @@ app.get("/health", (req, res) => {
     timestamp: new Date().toISOString(),
   });
 });
-
-// Events endpoint
-
-// app.post("/api/events", (req, res) => {
-//   const event = req.body;
-
-//   console.log("Received event:");
-//   console.log(JSON.stringify(event, null, 2));
-
-//   // Basic validation
-//   if (!event.eventId || !event.sessionId || !event.type) {
-//     return res.status(400).json({
-//       accepted: false,
-//       error: "INVALID_EVENT",
-//       details: ["eventId, sessionId, and type are required"],
-//     });
-//   }
-
-//   // Duplicate check
-//   const exists = events.some((e) => e.eventId === event.eventId);
-//   if (exists) {
-//     const incident = incidents.find((inc) =>
-//       inc.eventIds.includes(event.eventId)
-//     );
-//     return res.json({
-//       accepted: true,
-//       duplicate: true,
-//       eventId: event.eventId,
-//       incidentId: incident ? incident.incidentId : null,
-//     });
-//   }
-
-//   // Store event
-//   event.receivedAt = new Date().toISOString();
-//   events.push(event);
-
-//   // Group into incident
-//   const incident = findOrCreateIncident(event);
-//   updateIncident(incident, event);
-
-//   res.json({
-//     accepted: true,
-//     duplicate: false,
-//     eventId: event.eventId,
-//     incidentId: incident.incidentId,
-//     incidentRiskLevel: incident.riskLevel,
-//     incidentRiskScore: incident.riskScore,
-//   });
-// });
 
 // Events endpoint
 app.post("/api/events", validateEvent, (req, res) => {
@@ -755,6 +534,59 @@ app.get("/api/incidents/:incidentId/summary", (req, res) => {
   });
 });
 
+// Get RAG explanation for one incident
+app.get("/api/incidents/:incidentId/explanation", async (req, res) => {
+  const { incidentId } = req.params;
+
+  const incidentRow = db
+    .prepare("SELECT * FROM incidents WHERE incidentId = ?")
+    .get(incidentId);
+
+  if (!incidentRow) {
+    return res.status(404).json({
+      error: "INCIDENT_NOT_FOUND",
+      incidentId
+    });
+  }
+
+  const incident = {
+    incidentId: incidentRow.incidentId,
+    domains: JSON.parse(incidentRow.domains || "[]"),
+    workflowCategories: JSON.parse(
+      incidentRow.workflowCategories || "[]"
+    ),
+    riskFlags: JSON.parse(incidentRow.riskFlags || "[]"),
+    riskScore: incidentRow.riskScore,
+    riskLevel: incidentRow.riskLevel,
+    status: incidentRow.status
+  };
+
+  incident.summary =
+    `Browser activity produced a ${incident.riskLevel} risk incident ` +
+    `with ${incident.riskFlags.length} risk signal(s) across ` +
+    `${incident.domains.length} domain(s). ` +
+    `Observed workflow categories: ` +
+    `${incident.workflowCategories.join(", ") || "general browsing"}.`;
+
+  try {
+    const ragResult = await explainIncidentWithRag(incident);
+
+    return res.json({
+      incidentId: incident.incidentId,
+      riskLevel: incident.riskLevel,
+      riskScore: incident.riskScore,
+      explanation: ragResult.explanation
+    });
+  } catch (error) {
+    console.error("RAG explanation request failed:", error.message);
+
+    return res.status(502).json({
+      error: "RAG_SERVICE_UNAVAILABLE",
+      message: "The incident exists, but its explanation could not be generated."
+    });
+  }
+});
+
 // Get recent incidents
 app.get("/api/incidents/recent", (req, res) => {
   const limit = Math.min(parseInt(req.query.limit) || 5, 20);
@@ -795,81 +627,6 @@ app.get("/api/incidents/recent", (req, res) => {
 
   res.json(result);
 });
-
-
-// GET /api/graph
-// Returns full graph built from all incidents
-// app.get("/api/graph", async (req, res) => {
-//   try {
-//     // Try to fetch incidents from DB first
-//     const db = getDb(); // or however you get your DB instance
-//     const incidents = await db
-//       .prepare("SELECT * FROM incidents ORDER BY startTime ASC")
-//       .all();
-
-//     const graph = buildGraph(incidents);
-//     res.json(graph);
-//   } catch (err) {
-//     console.error("Error building graph from DB, falling back to sample:", err);
-//     // Fallback to sample incidents if DB fails
-//     try {
-//       const sampleData = JSON.parse(fs.readFileSync(SAMPLE_INCIDENTS_PATH, "utf8"));
-//       const graph = buildGraph(sampleData);
-//       res.json(graph);
-//     } catch (e2) {
-//       res.status(500).json({ error: "No incidents available for graph" });
-//     }
-//   }
-// });
-// GET /api/graph/incident/:incidentId
-// Returns subgraph for a specific incident
-// app.get("/api/graph/incident/:incidentId", async (req, res) => {
-//   try {
-//     const { incidentId } = req.params;
-
-//     const db = getDb();
-//     const incidents = await db
-//       .prepare("SELECT * FROM incidents ORDER BY startTime ASC")
-//       .all();
-
-//     const fullGraph = buildGraph(incidents);
-//     const subgraph = getIncidentSubgraph(incidentId, fullGraph);
-
-//     if (subgraph.nodes.length === 0) {
-//       return res.status(404).json({ error: "Incident not found in graph" });
-//     }
-
-//     res.json(subgraph);
-//   } catch (err) {
-//     console.error("Error building incident subgraph:", err);
-//     res.status(500).json({ error: "Failed to build incident subgraph" });
-//   }
-// });
-//  GET /api/graph/suspicious
-// Returns detected suspicious chains
-// app.get("/api/graph/suspicious", async (req, res) => {
-//   try {
-//     const db = getDb();
-//     const incidents = await db
-//       .prepare("SELECT * FROM incidents ORDER BY startTime ASC")
-//       .all();
-
-//     const graph = buildGraph(incidents);
-//     const chains = findSuspiciousChains(graph);
-//     res.json(chains);
-//   } catch (err) {
-//     console.error("Error finding suspicious chains:", err);
-//     // Fallback to sample
-//     try {
-//       const sampleData = JSON.parse(fs.readFileSync(SAMPLE_INCIDENTS_PATH, "utf8"));
-//       const graph = buildGraph(sampleData);
-//       const chains = findSuspiciousChains(graph);
-//       res.json(chains);
-//     } catch (e2) {
-//       res.status(500).json({ error: "No incidents available for suspicious chains" });
-//     }
-//   }
-// });
 
 // GET /api/graph
 // Returns full graph built from all incidents in the DB

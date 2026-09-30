@@ -13,8 +13,8 @@ AI-Assisted Business Continuity for Independent Content Creators.
 
 ## Current status
 
-- Chrome extension: in progress
-- Backend: in progress
-- Incident grouping: pending
-- Graph: pending
-- RAG: pending
+- Chrome extension: completed
+- Backend: completed
+- Incident grouping: completed
+- Graph: completed
+- RAG: in progress

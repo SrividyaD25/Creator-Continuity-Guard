@@ -1,5 +1,6 @@
 # Dependencies
 node_modules/
+**/node_modules/
 __pycache__/
 .venv/
 venv/
@@ -41,6 +42,8 @@ __pycache__/
 
 # Secrets
 .env
+.env.*
+!.env.example
 
 # Generated ChromaDB data
 rag/chroma_db/
@@ -49,3 +52,5 @@ chroma_db/
 # Optional editor/system files
 .vscode/
 .DS_Store
+
+backend/data/

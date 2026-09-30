@@ -1,0 +1,20 @@
+Title: Suspicious Login Pages and Look-Alike Websites
+Category: suspicious_login
+
+A page that asks for a password, email address, verification code, or account login details may be legitimate or may be designed to imitate a trusted service.
+
+If a login page appears after an unexpected message, advertisement, sponsorship offer, popup, redirect, or unfamiliar link, do not enter any credentials immediately.
+
+Check the website address carefully. Look for misspellings, unexpected words, unusual subdomains, or a domain that does not belong to the service the page claims to represent.
+
+Do not assume that a page is safe only because it uses HTTPS, a lock icon, a familiar logo, or wording such as “Sign in with Google.” Those signals alone do not prove that the website is legitimate.
+
+When in doubt, close the suspicious page. Open a new browser tab and type the official website address yourself, or use a bookmark that you previously created.
+
+Do not enter passwords, one-time codes, backup codes, recovery codes, or payment information into a page reached through an unfamiliar link or domain.
+
+If you may have entered your password into an unfamiliar page, use the official account-security page to change the password. Use a strong, unique password that is not reused on other sites.
+
+Review recent security events and recent devices from the official account-security settings. If you find activity or a device that you do not recognize, follow the official recovery instructions for that account.
+
+This guidance helps reduce risk but does not prove that a specific page is malicious. Browser signals should be treated as a reason to pause and verify.

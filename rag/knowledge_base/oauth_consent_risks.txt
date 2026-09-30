@@ -1,0 +1,16 @@
+Title: Unfamiliar OAuth Consent and Third-Party App Requests
+Category: oauth_consent
+
+Some websites and apps allow users to sign in with an existing account such as Google. This can be convenient, but it may also allow a third-party app or service to request access to account information.
+
+Before approving access, review the app or service name and the permissions it requests. Do not approve access if you do not recognize the app, do not understand why it needs the requested permission, or reached it through an unexpected message, sponsorship offer, popup, or unfamiliar website.
+
+An unfamiliar app may request access that is broader than needed for its stated purpose. Treat unexpected requests for account access as a reason to stop and verify the app independently.
+
+If you accidentally approve access for an unfamiliar app or service, open the official account settings directly. Review the apps and services that have access to your account. Remove access for apps or services that you do not recognize or no longer use.
+
+Review recent security events and devices after removing unfamiliar access. If you find signs that someone else may be using the account, follow the official account recovery guidance.
+
+Use 2-Step Verification and other available security features to reduce the chance that an attacker can access an account with only a password.
+
+A request for OAuth access is not automatically malicious. This guidance is intended to help users make careful decisions when the app, domain, permission request, or path to the consent page is unfamiliar.

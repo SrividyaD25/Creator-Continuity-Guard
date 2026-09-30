@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo Creator Sponsorship Portal</title>
+
+  <style>
+    :root {
+      font-family: Arial, sans-serif;
+      color: #172033;
+      background: #f4f7fb;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      box-sizing: border-box;
+    }
+
+    .card {
+      width: min(100%, 460px);
+      background: white;
+      border: 1px solid #d7deea;
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 12px 30px rgba(24, 39, 75, 0.1);
+    }
+
+    .test-banner {
+      background: #fff4cc;
+      border: 1px solid #f2cf63;
+      border-radius: 8px;
+      color: #604600;
+      font-size: 13px;
+      line-height: 1.45;
+      margin-bottom: 20px;
+      padding: 10px 12px;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin: 0 0 10px;
+    }
+
+    p {
+      color: #4d5a70;
+      line-height: 1.5;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin: 16px 0 6px;
+    }
+
+    input {
+      box-sizing: border-box;
+      width: 100%;
+      border: 1px solid #b8c3d5;
+      border-radius: 8px;
+      font-size: 15px;
+      padding: 11px;
+    }
+
+    button {
+      width: 100%;
+      border: 0;
+      border-radius: 8px;
+      background: #3169e8;
+      color: white;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 700;
+      margin-top: 20px;
+      padding: 12px;
+    }
+
+    .permission-box {
+      background: #f1f5ff;
+      border-left: 4px solid #3169e8;
+      border-radius: 6px;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-top: 22px;
+      padding: 12px;
+    }
+
+    .result {
+      display: none;
+      background: #eaf8ee;
+      border: 1px solid #8cc89b;
+      border-radius: 8px;
+      color: #195d2c;
+      line-height: 1.45;
+      margin-top: 16px;
+      padding: 12px;
+    }
+
+    .footer-note {
+      color: #6c7789;
+      font-size: 12px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="card">
+    <div class="test-banner">
+      <strong>Safe local test page.</strong>
+      This page is for Chrome-extension testing only. Do not enter real
+      credentials, passwords, verification codes, payment details, or tokens.
+      This form never sends data anywhere.
+    </div>
+
+    <h1>Creator Sponsorship Access Portal</h1>
+
+    <p>
+      Sign in to review a demo sponsorship collaboration and connect your
+      creator account.
+    </p>
+
+    <form id="demo-form" action="#" autocomplete="off">
+      <label for="email">Creator email</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        placeholder="demo@example.test"
+        autocomplete="off"
+      />
+
+      <label for="password">Account password</label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        placeholder="Do not enter a real password"
+        autocomplete="new-password"
+      />
+
+      <button type="submit">
+        Continue with Google and review access
+      </button>
+    </form>
+
+    <section class="permission-box">
+      <strong>Demo permission request:</strong>
+      Allow this sponsorship portal to access creator account information and
+      permission settings. Grant access only after verifying the application.
+    </section>
+
+    <div id="result" class="result" role="status">
+      Test interaction recorded locally in this page only. No data was sent.
+    </div>
+
+    <p class="footer-note">
+      Test keywords included: sign in, password, continue with Google, allow,
+      access, permission, grant access, sponsorship.
+    </p>
+  </main>
+
+  <script>
+    document.getElementById("demo-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      document.getElementById("email").value = "";
+      document.getElementById("password").value = "";
+
+      document.getElementById("result").style.display = "block";
+    });
+  </script>
+</body>
+</html>
