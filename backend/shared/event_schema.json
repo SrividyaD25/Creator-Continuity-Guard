@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Creator Continuity Guard Event",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "eventId",
+    "sessionId",
+    "observedAt",
+    "type",
+    "source"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "eventId": {
+      "type": "string",
+      "description": "Unique identifier for this event"
+    },
+    "sessionId": {
+      "type": "string",
+      "description": "Identifier for the current browser session"
+    },
+    "observedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "tab_activated",
+        "tab_created",
+        "navigation_started",
+        "navigation_committed",
+        "navigation_completed",
+        "navigation_error",
+        "page_scan",
+        "download_started",
+        "download_metadata_updated"
+      ]
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "service_worker",
+        "webNavigation",
+        "content_script",
+        "downloads"
+      ]
+    },
+    "tabId": {
+      "type": ["integer", "null"]
+    },
+    "frameId": {
+      "type": ["integer", "null"]
+    },
+    "url": {
+      "type": "string"
+    },
+    "origin": {
+      "type": "string"
+    },
+    "path": {
+      "type": "string"
+    },
+    "domain": {
+      "type": "string"
+    },
+    "previousUrl": {
+      "type": "string"
+    },
+    "previousDomain": {
+      "type": "string"
+    },
+    "currentDomain": {
+      "type": "string"
+    },
+    "domainChanged": {
+      "type": "boolean"
+    },
+    "isRedirect": {
+      "type": "boolean"
+    },
+    "redirectTypes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "redirectChainId": {
+      "type": ["string", "null"]
+    },
+    "redirectHopCount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "redirectDomains": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "redirectUrls": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "transitionType": {
+      "type": ["string", "null"]
+    },
+    "transitionQualifiers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "title": {
+      "type": "string"
+    },
+    "hasPasswordField": {
+      "type": ["boolean", "null"]
+    },
+    "hasEmailField": {
+      "type": ["boolean", "null"]
+    },
+    "hasLoginKeyword": {
+      "type": ["boolean", "null"]
+    },
+    "hasOAuthKeyword": {
+      "type": ["boolean", "null"]
+    },
+    "hasRecoveryKeyword": {
+      "type": ["boolean", "null"]
+    },
+    "hasSecurityAlertKeyword": {
+      "type": ["boolean", "null"]
+    },
+    "hasVerifyAccountKeyword": {
+      "type": ["boolean", "null"]
+    },
+    "isPossibleRecoveryPage": {
+      "type": ["boolean", "null"]
+    },
+    "workflowCategory": {
+      "type": ["string", "null"]
+    },
+    "platformCategory": {
+      "type": ["string", "null"]
+    },
+    "downloadId": {
+      "type": ["integer", "null"]
+    },
+    "filename": {
+      "type": "string"
+    },
+    "mime": {
+      "type": "string"
+    },
+    "fileSize": {
+      "type": ["integer", "null"]
+    },
+    "danger": {
+      "type": ["string", "null"]
+    },
+    "downloadState": {
+      "type": ["string", "null"]
+    },
+    "error": {
+      "type": ["string", "null"]
+    },
+    "riskFlags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "riskScore": {
+      "type": "number",
+      "minimum": 0
+    },
+    "riskLevel": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "riskReasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

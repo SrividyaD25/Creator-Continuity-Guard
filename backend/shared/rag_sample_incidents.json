@@ -1,0 +1,256 @@
+﻿{
+    "generatedAt":  "2026-09-27T07:31:47.2090942Z",
+    "source":  "Live backend API endpoints",
+    "purpose":  "RAG MVP testing",
+    "incidents":  [
+                      {
+                          "incidentId":  "incident-1789108739958",
+                          "sessionId":  "3ff69419-398f-4d77-8c9d-47a4be8d277c",
+                          "startTime":  "2026-09-11T06:38:59.888Z",
+                          "endTime":  "2026-09-11T06:38:59.888Z",
+                          "domains":  [
+
+                                      ],
+                          "workflowCategories":  [
+                                                     "general_browsing"
+                                                 ],
+                          "riskFlags":  [
+
+                                        ],
+                          "riskScore":  0,
+                          "riskLevel":  "low",
+                          "status":  "open"
+                      },
+                      {
+                          "incidentId":  "incident-1789108741384",
+                          "sessionId":  "3ff69419-398f-4d77-8c9d-47a4be8d277c",
+                          "startTime":  "2026-09-11T06:39:01.333Z",
+                          "endTime":  "2026-09-11T06:39:01.333Z",
+                          "domains":  [
+
+                                      ],
+                          "workflowCategories":  [
+                                                     "general_browsing"
+                                                 ],
+                          "riskFlags":  [
+
+                                        ],
+                          "riskScore":  0,
+                          "riskLevel":  "low",
+                          "status":  "open"
+                      },
+                      {
+                          "incidentId":  "incident-1789108767957",
+                          "sessionId":  "3ff69419-398f-4d77-8c9d-47a4be8d277c",
+                          "startTime":  "2026-09-11T06:39:27.922Z",
+                          "endTime":  "2026-09-11T06:39:27.922Z",
+                          "domains":  [
+                                          "mail.google.com"
+                                      ],
+                          "workflowCategories":  [
+                                                     "oauth_authorization"
+                                                 ],
+                          "riskFlags":  [
+                                            "login_keyword",
+                                            "oauth_keyword"
+                                        ],
+                          "riskScore":  10,
+                          "riskLevel":  "low",
+                          "status":  "open"
+                      },
+                      {
+                          "incidentId":  "incident-1789138700787",
+                          "sessionId":  "e519082a-2243-4920-a488-6542b4af378f",
+                          "startTime":  "2026-09-11T14:58:20.755Z",
+                          "endTime":  "2026-09-11T14:58:20.755Z",
+                          "domains":  [
+                                          "www.google.com"
+                                      ],
+                          "workflowCategories":  [
+                                                     "authentication"
+                                                 ],
+                          "riskFlags":  [
+                                            "login_keyword"
+                                        ],
+                          "riskScore":  10,
+                          "riskLevel":  "low",
+                          "status":  "open"
+                      },
+                      {
+                          "incidentId":  "incident-1789138721755",
+                          "sessionId":  "e519082a-2243-4920-a488-6542b4af378f",
+                          "startTime":  "2026-09-11T14:58:41.727Z",
+                          "endTime":  "2026-09-11T14:58:41.727Z",
+                          "domains":  [
+                                          "www.google.com"
+                                      ],
+                          "workflowCategories":  [
+                                                     "authentication"
+                                                 ],
+                          "riskFlags":  [
+                                            "login_keyword"
+                                        ],
+                          "riskScore":  10,
+                          "riskLevel":  "low",
+                          "status":  "open"
+                      },
+                      {
+                          "incidentId":  "incident-1789138725360",
+                          "sessionId":  "e519082a-2243-4920-a488-6542b4af378f",
+                          "startTime":  "2026-09-11T14:58:45.328Z",
+                          "endTime":  "2026-09-11T14:58:45.328Z",
+                          "domains":  [
+                                          "mail.google.com"
+                                      ],
+                          "workflowCategories":  [
+                                                     "oauth_authorization"
+                                                 ],
+                          "riskFlags":  [
+                                            "login_keyword",
+                                            "oauth_keyword"
+                                        ],
+                          "riskScore":  10,
+                          "riskLevel":  "low",
+                          "status":  "open"
+                      },
+                      {
+                          "incidentId":  "incident-1789140989177",
+                          "sessionId":  "e519082a-2243-4920-a488-6542b4af378f",
+                          "startTime":  "2026-09-11T15:36:29.152Z",
+                          "endTime":  "2026-09-11T15:36:29.152Z",
+                          "domains":  [
+                                          "in.pinterest.com"
+                                      ],
+                          "workflowCategories":  [
+                                                     "authentication"
+                                                 ],
+                          "riskFlags":  [
+                                            "login_keyword"
+                                        ],
+                          "riskScore":  10,
+                          "riskLevel":  "low",
+                          "status":  "open"
+                      },
+                      {
+                          "incidentId":  "incident-1789140991082",
+                          "sessionId":  "e519082a-2243-4920-a488-6542b4af378f",
+                          "startTime":  "2026-09-11T15:36:31.052Z",
+                          "endTime":  "2026-09-11T15:36:31.052Z",
+                          "domains":  [
+                                          "in.pinterest.com"
+                                      ],
+                          "workflowCategories":  [
+                                                     "oauth_authorization"
+                                                 ],
+                          "riskFlags":  [
+                                            "login_keyword",
+                                            "oauth_keyword"
+                                        ],
+                          "riskScore":  10,
+                          "riskLevel":  "low",
+                          "status":  "open"
+                      },
+                      {
+                          "incidentId":  "incident-1789190144403",
+                          "sessionId":  "ebf79d9e-e87f-4467-9f28-7056537f884a",
+                          "startTime":  "2026-09-12T05:15:44.365Z",
+                          "endTime":  "2026-09-12T05:15:44.365Z",
+                          "domains":  [
+                                          "studio.youtube.com"
+                                      ],
+                          "workflowCategories":  [
+                                                     "publishing"
+                                                 ],
+                          "riskFlags":  [
+
+                                        ],
+                          "riskScore":  0,
+                          "riskLevel":  "low",
+                          "status":  "open"
+                      },
+                      {
+                          "incidentId":  "incident-1789190145402",
+                          "sessionId":  "ebf79d9e-e87f-4467-9f28-7056537f884a",
+                          "startTime":  "2026-09-12T05:15:45.360Z",
+                          "endTime":  "2026-09-12T05:15:45.360Z",
+                          "domains":  [
+                                          "www.youtube.com"
+                                      ],
+                          "workflowCategories":  [
+                                                     "publishing"
+                                                 ],
+                          "riskFlags":  [
+
+                                        ],
+                          "riskScore":  0,
+                          "riskLevel":  "low",
+                          "status":  "open"
+                      },
+                      {
+                          "incidentId":  "incident-1789190200995",
+                          "sessionId":  "ebf79d9e-e87f-4467-9f28-7056537f884a",
+                          "startTime":  "2026-09-12T05:16:40.962Z",
+                          "endTime":  "2026-09-12T05:16:40.962Z",
+                          "domains":  [
+                                          "www.google.com"
+                                      ],
+                          "workflowCategories":  [
+                                                     "authentication"
+                                                 ],
+                          "riskFlags":  [
+                                            "login_keyword"
+                                        ],
+                          "riskScore":  10,
+                          "riskLevel":  "low",
+                          "status":  "open"
+                      },
+                      {
+                          "incidentId":  "incident-1789190202053",
+                          "sessionId":  "ebf79d9e-e87f-4467-9f28-7056537f884a",
+                          "startTime":  "2026-09-12T05:16:42.021Z",
+                          "endTime":  "2026-09-12T05:16:42.021Z",
+                          "domains":  [
+                                          "www.google.com"
+                                      ],
+                          "workflowCategories":  [
+                                                     "oauth_authorization"
+                                                 ],
+                          "riskFlags":  [
+                                            "login_keyword",
+                                            "oauth_keyword"
+                                        ],
+                          "riskScore":  10,
+                          "riskLevel":  "low",
+                          "status":  "open"
+                      }
+                  ],
+    "suspiciousChains":  {
+                             "value":  [
+                                           {
+                                               "pattern":  "Authentication followed by OAuth authorization",
+                                               "sessionId":  "e519082a-2243-4920-a488-6542b4af378f",
+                                               "incidentIds":  [
+                                                                   "incident-1789140989177",
+                                                                   "incident-1789140991082"
+                                                               ],
+                                               "domainsInvolved":  [
+                                                                       "in.pinterest.com"
+                                                                   ],
+                                               "combinedRiskScore":  20
+                                           },
+                                           {
+                                               "pattern":  "Authentication followed by OAuth authorization",
+                                               "sessionId":  "ebf79d9e-e87f-4467-9f28-7056537f884a",
+                                               "incidentIds":  [
+                                                                   "incident-1789190200995",
+                                                                   "incident-1789190202053"
+                                                               ],
+                                               "domainsInvolved":  [
+                                                                       "www.google.com"
+                                                                   ],
+                                               "combinedRiskScore":  20
+                                           }
+                                       ],
+                             "Count":  2
+                         }
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Creator Continuity Panel</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 12px;
+    }
+    h1 {
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+    .event {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 8px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .type {
+      font-weight: bold;
+    }
+    .low {
+      color: green;
+    }
+
+    .medium {
+      color: orange;
+    }
+
+    .high {
+      color: red;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Creator Continuity Guard</h1>
+  <!-- <div id="events"></div> -->
+   <section>
+      <h2>Recent incidents</h2>
+      <ul id="recent-incidents-list"></ul>
+    </section>
+
+    <section>
+      <h2>Incident summary</h2>
+      <div id="incident-summary">No incident selected.</div>
+    </section>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

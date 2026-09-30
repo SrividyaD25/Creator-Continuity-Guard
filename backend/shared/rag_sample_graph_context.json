@@ -1,0 +1,490 @@
+﻿[
+    {
+        "incidentId":  "incident-1789140989177",
+        "suspiciousPattern":  "Authentication followed by OAuth authorization",
+        "sessionId":  "e519082a-2243-4920-a488-6542b4af378f",
+        "combinedRiskScore":  20,
+        "domainsInvolved":  [
+                                "in.pinterest.com"
+                            ],
+        "subgraph":  {
+                         "nodes":  [
+                                       {
+                                           "id":  "session:e519082a-2243-4920-a488-6542b4af378f",
+                                           "type":  "Session",
+                                           "properties":  {
+                                                              "sessionId":  "e519082a-2243-4920-a488-6542b4af378f"
+                                                          }
+                                       },
+                                       {
+                                           "id":  "workflow:authentication",
+                                           "type":  "Workflow",
+                                           "properties":  {
+                                                              "category":  "authentication"
+                                                          }
+                                       },
+                                       {
+                                           "id":  "domain:in.pinterest.com",
+                                           "type":  "Domain",
+                                           "properties":  {
+                                                              "domain":  "in.pinterest.com"
+                                                          }
+                                       },
+                                       {
+                                           "id":  "incident-1789140988133",
+                                           "type":  "Incident",
+                                           "properties":  {
+                                                              "riskLevel":  "low",
+                                                              "riskScore":  0,
+                                                              "status":  "open",
+                                                              "startTime":  "2026-09-11T15:36:28.102Z",
+                                                              "endTime":  "2026-09-11T15:36:28.102Z",
+                                                              "domains":  [
+                                                                              "in.pinterest.com"
+                                                                          ],
+                                                              "workflowCategories":  [
+                                                                                         "general_browsing"
+                                                                                     ],
+                                                              "riskFlags":  [
+
+                                                                            ]
+                                                          }
+                                       },
+                                       {
+                                           "id":  "incident-1789140989177",
+                                           "type":  "Incident",
+                                           "properties":  {
+                                                              "riskLevel":  "low",
+                                                              "riskScore":  10,
+                                                              "status":  "open",
+                                                              "startTime":  "2026-09-11T15:36:29.152Z",
+                                                              "endTime":  "2026-09-11T15:36:29.152Z",
+                                                              "domains":  [
+                                                                              "in.pinterest.com"
+                                                                          ],
+                                                              "workflowCategories":  [
+                                                                                         "authentication"
+                                                                                     ],
+                                                              "riskFlags":  [
+                                                                                "login_keyword"
+                                                                            ]
+                                                          }
+                                       },
+                                       {
+                                           "id":  "incident-1789140991082",
+                                           "type":  "Incident",
+                                           "properties":  {
+                                                              "riskLevel":  "low",
+                                                              "riskScore":  10,
+                                                              "status":  "open",
+                                                              "startTime":  "2026-09-11T15:36:31.052Z",
+                                                              "endTime":  "2026-09-11T15:36:31.052Z",
+                                                              "domains":  [
+                                                                              "in.pinterest.com"
+                                                                          ],
+                                                              "workflowCategories":  [
+                                                                                         "oauth_authorization"
+                                                                                     ],
+                                                              "riskFlags":  [
+                                                                                "login_keyword",
+                                                                                "oauth_keyword"
+                                                                            ]
+                                                          }
+                                       }
+                                   ],
+                         "edges":  [
+                                       {
+                                           "from":  "session:e519082a-2243-4920-a488-6542b4af378f",
+                                           "to":  "incident-1789140989177",
+                                           "type":  "SESSION_CONTAINS_INCIDENT"
+                                       },
+                                       {
+                                           "from":  "incident-1789140989177",
+                                           "to":  "domain:in.pinterest.com",
+                                           "type":  "INCIDENT_INVOLVES_DOMAIN"
+                                       },
+                                       {
+                                           "from":  "incident-1789140989177",
+                                           "to":  "workflow:authentication",
+                                           "type":  "INCIDENT_INVOLVES_WORKFLOW"
+                                       },
+                                       {
+                                           "from":  "incident-1789140988133",
+                                           "to":  "incident-1789140989177",
+                                           "type":  "INCIDENT_FOLLOWED_BY_INCIDENT"
+                                       },
+                                       {
+                                           "from":  "incident-1789140989177",
+                                           "to":  "incident-1789140991082",
+                                           "type":  "INCIDENT_FOLLOWED_BY_INCIDENT"
+                                       }
+                                   ]
+                     }
+    },
+    {
+        "incidentId":  "incident-1789140991082",
+        "suspiciousPattern":  "Authentication followed by OAuth authorization",
+        "sessionId":  "e519082a-2243-4920-a488-6542b4af378f",
+        "combinedRiskScore":  20,
+        "domainsInvolved":  [
+                                "in.pinterest.com"
+                            ],
+        "subgraph":  {
+                         "nodes":  [
+                                       {
+                                           "id":  "workflow:oauth_authorization",
+                                           "type":  "Workflow",
+                                           "properties":  {
+                                                              "category":  "oauth_authorization"
+                                                          }
+                                       },
+                                       {
+                                           "id":  "session:e519082a-2243-4920-a488-6542b4af378f",
+                                           "type":  "Session",
+                                           "properties":  {
+                                                              "sessionId":  "e519082a-2243-4920-a488-6542b4af378f"
+                                                          }
+                                       },
+                                       {
+                                           "id":  "domain:in.pinterest.com",
+                                           "type":  "Domain",
+                                           "properties":  {
+                                                              "domain":  "in.pinterest.com"
+                                                          }
+                                       },
+                                       {
+                                           "id":  "incident-1789140989177",
+                                           "type":  "Incident",
+                                           "properties":  {
+                                                              "riskLevel":  "low",
+                                                              "riskScore":  10,
+                                                              "status":  "open",
+                                                              "startTime":  "2026-09-11T15:36:29.152Z",
+                                                              "endTime":  "2026-09-11T15:36:29.152Z",
+                                                              "domains":  [
+                                                                              "in.pinterest.com"
+                                                                          ],
+                                                              "workflowCategories":  [
+                                                                                         "authentication"
+                                                                                     ],
+                                                              "riskFlags":  [
+                                                                                "login_keyword"
+                                                                            ]
+                                                          }
+                                       },
+                                       {
+                                           "id":  "incident-1789140991082",
+                                           "type":  "Incident",
+                                           "properties":  {
+                                                              "riskLevel":  "low",
+                                                              "riskScore":  10,
+                                                              "status":  "open",
+                                                              "startTime":  "2026-09-11T15:36:31.052Z",
+                                                              "endTime":  "2026-09-11T15:36:31.052Z",
+                                                              "domains":  [
+                                                                              "in.pinterest.com"
+                                                                          ],
+                                                              "workflowCategories":  [
+                                                                                         "oauth_authorization"
+                                                                                     ],
+                                                              "riskFlags":  [
+                                                                                "login_keyword",
+                                                                                "oauth_keyword"
+                                                                            ]
+                                                          }
+                                       },
+                                       {
+                                           "id":  "incident-1789140994734",
+                                           "type":  "Incident",
+                                           "properties":  {
+                                                              "riskLevel":  "low",
+                                                              "riskScore":  0,
+                                                              "status":  "open",
+                                                              "startTime":  "2026-09-11T15:36:34.692Z",
+                                                              "endTime":  "2026-09-11T15:36:34.692Z",
+                                                              "domains":  [
+                                                                              "in.pinterest.com"
+                                                                          ],
+                                                              "workflowCategories":  [
+                                                                                         "general_browsing"
+                                                                                     ],
+                                                              "riskFlags":  [
+
+                                                                            ]
+                                                          }
+                                       }
+                                   ],
+                         "edges":  [
+                                       {
+                                           "from":  "session:e519082a-2243-4920-a488-6542b4af378f",
+                                           "to":  "incident-1789140991082",
+                                           "type":  "SESSION_CONTAINS_INCIDENT"
+                                       },
+                                       {
+                                           "from":  "incident-1789140991082",
+                                           "to":  "domain:in.pinterest.com",
+                                           "type":  "INCIDENT_INVOLVES_DOMAIN"
+                                       },
+                                       {
+                                           "from":  "incident-1789140991082",
+                                           "to":  "workflow:oauth_authorization",
+                                           "type":  "INCIDENT_INVOLVES_WORKFLOW"
+                                       },
+                                       {
+                                           "from":  "incident-1789140989177",
+                                           "to":  "incident-1789140991082",
+                                           "type":  "INCIDENT_FOLLOWED_BY_INCIDENT"
+                                       },
+                                       {
+                                           "from":  "incident-1789140991082",
+                                           "to":  "incident-1789140994734",
+                                           "type":  "INCIDENT_FOLLOWED_BY_INCIDENT"
+                                       }
+                                   ]
+                     }
+    },
+    {
+        "incidentId":  "incident-1789190200995",
+        "suspiciousPattern":  "Authentication followed by OAuth authorization",
+        "sessionId":  "ebf79d9e-e87f-4467-9f28-7056537f884a",
+        "combinedRiskScore":  20,
+        "domainsInvolved":  [
+                                "www.google.com"
+                            ],
+        "subgraph":  {
+                         "nodes":  [
+                                       {
+                                           "id":  "domain:www.google.com",
+                                           "type":  "Domain",
+                                           "properties":  {
+                                                              "domain":  "www.google.com"
+                                                          }
+                                       },
+                                       {
+                                           "id":  "workflow:authentication",
+                                           "type":  "Workflow",
+                                           "properties":  {
+                                                              "category":  "authentication"
+                                                          }
+                                       },
+                                       {
+                                           "id":  "session:ebf79d9e-e87f-4467-9f28-7056537f884a",
+                                           "type":  "Session",
+                                           "properties":  {
+                                                              "sessionId":  "ebf79d9e-e87f-4467-9f28-7056537f884a"
+                                                          }
+                                       },
+                                       {
+                                           "id":  "incident-1789190200065",
+                                           "type":  "Incident",
+                                           "properties":  {
+                                                              "riskLevel":  "low",
+                                                              "riskScore":  0,
+                                                              "status":  "open",
+                                                              "startTime":  "2026-09-12T05:16:40.024Z",
+                                                              "endTime":  "2026-09-12T05:16:40.024Z",
+                                                              "domains":  [
+                                                                              "www.google.com"
+                                                                          ],
+                                                              "workflowCategories":  [
+                                                                                         "general_browsing"
+                                                                                     ],
+                                                              "riskFlags":  [
+
+                                                                            ]
+                                                          }
+                                       },
+                                       {
+                                           "id":  "incident-1789190200995",
+                                           "type":  "Incident",
+                                           "properties":  {
+                                                              "riskLevel":  "low",
+                                                              "riskScore":  10,
+                                                              "status":  "open",
+                                                              "startTime":  "2026-09-12T05:16:40.962Z",
+                                                              "endTime":  "2026-09-12T05:16:40.962Z",
+                                                              "domains":  [
+                                                                              "www.google.com"
+                                                                          ],
+                                                              "workflowCategories":  [
+                                                                                         "authentication"
+                                                                                     ],
+                                                              "riskFlags":  [
+                                                                                "login_keyword"
+                                                                            ]
+                                                          }
+                                       },
+                                       {
+                                           "id":  "incident-1789190202053",
+                                           "type":  "Incident",
+                                           "properties":  {
+                                                              "riskLevel":  "low",
+                                                              "riskScore":  10,
+                                                              "status":  "open",
+                                                              "startTime":  "2026-09-12T05:16:42.021Z",
+                                                              "endTime":  "2026-09-12T05:16:42.021Z",
+                                                              "domains":  [
+                                                                              "www.google.com"
+                                                                          ],
+                                                              "workflowCategories":  [
+                                                                                         "oauth_authorization"
+                                                                                     ],
+                                                              "riskFlags":  [
+                                                                                "login_keyword",
+                                                                                "oauth_keyword"
+                                                                            ]
+                                                          }
+                                       }
+                                   ],
+                         "edges":  [
+                                       {
+                                           "from":  "session:ebf79d9e-e87f-4467-9f28-7056537f884a",
+                                           "to":  "incident-1789190200995",
+                                           "type":  "SESSION_CONTAINS_INCIDENT"
+                                       },
+                                       {
+                                           "from":  "incident-1789190200995",
+                                           "to":  "domain:www.google.com",
+                                           "type":  "INCIDENT_INVOLVES_DOMAIN"
+                                       },
+                                       {
+                                           "from":  "incident-1789190200995",
+                                           "to":  "workflow:authentication",
+                                           "type":  "INCIDENT_INVOLVES_WORKFLOW"
+                                       },
+                                       {
+                                           "from":  "incident-1789190200065",
+                                           "to":  "incident-1789190200995",
+                                           "type":  "INCIDENT_FOLLOWED_BY_INCIDENT"
+                                       },
+                                       {
+                                           "from":  "incident-1789190200995",
+                                           "to":  "incident-1789190202053",
+                                           "type":  "INCIDENT_FOLLOWED_BY_INCIDENT"
+                                       }
+                                   ]
+                     }
+    },
+    {
+        "incidentId":  "incident-1789190202053",
+        "suspiciousPattern":  "Authentication followed by OAuth authorization",
+        "sessionId":  "ebf79d9e-e87f-4467-9f28-7056537f884a",
+        "combinedRiskScore":  20,
+        "domainsInvolved":  [
+                                "www.google.com"
+                            ],
+        "subgraph":  {
+                         "nodes":  [
+                                       {
+                                           "id":  "workflow:oauth_authorization",
+                                           "type":  "Workflow",
+                                           "properties":  {
+                                                              "category":  "oauth_authorization"
+                                                          }
+                                       },
+                                       {
+                                           "id":  "domain:www.google.com",
+                                           "type":  "Domain",
+                                           "properties":  {
+                                                              "domain":  "www.google.com"
+                                                          }
+                                       },
+                                       {
+                                           "id":  "session:ebf79d9e-e87f-4467-9f28-7056537f884a",
+                                           "type":  "Session",
+                                           "properties":  {
+                                                              "sessionId":  "ebf79d9e-e87f-4467-9f28-7056537f884a"
+                                                          }
+                                       },
+                                       {
+                                           "id":  "incident-1789190200995",
+                                           "type":  "Incident",
+                                           "properties":  {
+                                                              "riskLevel":  "low",
+                                                              "riskScore":  10,
+                                                              "status":  "open",
+                                                              "startTime":  "2026-09-12T05:16:40.962Z",
+                                                              "endTime":  "2026-09-12T05:16:40.962Z",
+                                                              "domains":  [
+                                                                              "www.google.com"
+                                                                          ],
+                                                              "workflowCategories":  [
+                                                                                         "authentication"
+                                                                                     ],
+                                                              "riskFlags":  [
+                                                                                "login_keyword"
+                                                                            ]
+                                                          }
+                                       },
+                                       {
+                                           "id":  "incident-1789190202053",
+                                           "type":  "Incident",
+                                           "properties":  {
+                                                              "riskLevel":  "low",
+                                                              "riskScore":  10,
+                                                              "status":  "open",
+                                                              "startTime":  "2026-09-12T05:16:42.021Z",
+                                                              "endTime":  "2026-09-12T05:16:42.021Z",
+                                                              "domains":  [
+                                                                              "www.google.com"
+                                                                          ],
+                                                              "workflowCategories":  [
+                                                                                         "oauth_authorization"
+                                                                                     ],
+                                                              "riskFlags":  [
+                                                                                "login_keyword",
+                                                                                "oauth_keyword"
+                                                                            ]
+                                                          }
+                                       },
+                                       {
+                                           "id":  "incident-1789190203487",
+                                           "type":  "Incident",
+                                           "properties":  {
+                                                              "riskLevel":  "low",
+                                                              "riskScore":  0,
+                                                              "status":  "open",
+                                                              "startTime":  "2026-09-12T05:16:43.458Z",
+                                                              "endTime":  "2026-09-12T05:16:43.458Z",
+                                                              "domains":  [
+                                                                              "www.google.com"
+                                                                          ],
+                                                              "workflowCategories":  [
+                                                                                         "general_browsing"
+                                                                                     ],
+                                                              "riskFlags":  [
+
+                                                                            ]
+                                                          }
+                                       }
+                                   ],
+                         "edges":  [
+                                       {
+                                           "from":  "session:ebf79d9e-e87f-4467-9f28-7056537f884a",
+                                           "to":  "incident-1789190202053",
+                                           "type":  "SESSION_CONTAINS_INCIDENT"
+                                       },
+                                       {
+                                           "from":  "incident-1789190202053",
+                                           "to":  "domain:www.google.com",
+                                           "type":  "INCIDENT_INVOLVES_DOMAIN"
+                                       },
+                                       {
+                                           "from":  "incident-1789190202053",
+                                           "to":  "workflow:oauth_authorization",
+                                           "type":  "INCIDENT_INVOLVES_WORKFLOW"
+                                       },
+                                       {
+                                           "from":  "incident-1789190200995",
+                                           "to":  "incident-1789190202053",
+                                           "type":  "INCIDENT_FOLLOWED_BY_INCIDENT"
+                                       },
+                                       {
+                                           "from":  "incident-1789190202053",
+                                           "to":  "incident-1789190203487",
+                                           "type":  "INCIDENT_FOLLOWED_BY_INCIDENT"
+                                       }
+                                   ]
+                     }
+    }
+]

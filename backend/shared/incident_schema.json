@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Creator Continuity Guard Incident",
+  "type": "object",
+  "required": [
+    "incidentId",
+    "sessionId",
+    "startTime",
+    "endTime",
+    "domains",
+    "workflowCategories",
+    "riskFlags",
+    "riskScore",
+    "riskLevel",
+    "status"
+  ],
+  "properties": {
+    "incidentId": {
+      "type": "string",
+      "description": "Unique identifier for this incident"
+    },
+    "sessionId": {
+      "type": "string",
+      "description": "Browser session identifier"
+    },
+    "tabId": {
+      "type": ["integer", "null"],
+      "description": "Tab identifier, if available"
+    },
+    "startTime": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO timestamp of the first event in this incident"
+    },
+    "endTime": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO timestamp of the last event in this incident"
+    },
+    "domains": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of domains involved in this incident"
+    },
+    "workflowCategories": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Workflow categories detected (e.g., authentication, oauth_authorization)"
+    },
+    "riskFlags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Aggregated risk flags from events"
+    },
+    "riskScore": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Aggregated risk score for this incident"
+    },
+    "riskLevel": {
+      "type": "string",
+      "enum": ["low", "medium", "high"],
+      "description": "Aggregated risk level for this incident"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["open", "reviewed", "resolved", "dismissed"],
+      "description": "Current status of the incident"
+    }
+  },
+  "additionalProperties": true
+}

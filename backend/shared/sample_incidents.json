@@ -1,0 +1,54 @@
+[
+  {
+    "incidentId": "incident-A",
+    "sessionId": "session-1",
+    "tabId": 101,
+    "startTime": "2026-09-11T10:00:00.000Z",
+    "endTime": "2026-09-11T10:02:00.000Z",
+    "domains": ["creator-platform.com", "unknown-example.com"],
+    "workflowCategories": ["authentication"],
+    "riskFlags": ["password_field", "login_keyword"],
+    "riskScore": 40,
+    "riskLevel": "medium",
+    "status": "open"
+  },
+  {
+    "incidentId": "incident-B",
+    "sessionId": "session-1",
+    "tabId": 101,
+    "startTime": "2026-09-11T10:02:10.000Z",
+    "endTime": "2026-09-11T10:03:00.000Z",
+    "domains": ["unknown-example.com"],
+    "workflowCategories": ["oauth_authorization"],
+    "riskFlags": ["oauth_keyword"],
+    "riskScore": 30,
+    "riskLevel": "medium",
+    "status": "open"
+  },
+  {
+    "incidentId": "incident-C",
+    "sessionId": "session-1",
+    "tabId": 102,
+    "startTime": "2026-09-11T10:05:00.000Z",
+    "endTime": "2026-09-11T10:05:30.000Z",
+    "domains": ["youtube.com"],
+    "workflowCategories": ["publishing"],
+    "riskFlags": [],
+    "riskScore": 0,
+    "riskLevel": "low",
+    "status": "open"
+  },
+  {
+    "incidentId": "incident-D",
+    "sessionId": "session-2",
+    "tabId": 201,
+    "startTime": "2026-09-11T11:00:00.000Z",
+    "endTime": "2026-09-11T11:01:30.000Z",
+    "domains": ["mail.google.com"],
+    "workflowCategories": ["communication", "oauth_authorization"],
+    "riskFlags": ["login_keyword", "oauth_keyword"],
+    "riskScore": 20,
+    "riskLevel": "low",
+    "status": "open"
+  }
+]
