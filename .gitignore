@@ -30,3 +30,22 @@ Thumbs.db
 # Local test data
 local-events/
 private-data/
+
+# Python virtual environments
+venv/
+.venv/
+
+# Python temporary files
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+
+# Generated ChromaDB data
+rag/chroma_db/
+chroma_db/
+
+# Optional editor/system files
+.vscode/
+.DS_Store

@@ -1,0 +1,22 @@
+If you think someone else is using your Google Account, take steps to secure it immediately.
+
+Review recent security events:
+Check your Google Account for security events that you don't recognize. If you find an event that you didn't perform, follow Google's instructions to secure your account.
+
+Review devices:
+Check the devices that have recently accessed your account. If you see a device that you don't recognize, review its details and take appropriate action.
+
+Change your password:
+If you believe someone else knows your password, change it immediately. Use a strong password that is not used for other accounts.
+
+Check account recovery information:
+Review your recovery phone number and recovery email address. Make sure they have not been changed without your permission.
+
+Check applications and services:
+Review applications and services that have access to your Google Account. Remove access for applications or services that you do not recognize or no longer use.
+
+Use additional security:
+Use 2-Step Verification and other available security features to provide additional protection for your account.
+
+If unauthorized activity is confirmed:
+Secure the account by changing the password, reviewing security events and devices, checking recovery information, and removing unfamiliar access.
